@@ -1,0 +1,10 @@
+{
+  "Id": "DVPerformance",
+  "DisplayName": "Derail Valley Performance",
+  "Author": "Acegi",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.32.4",
+  "AssemblyName": "DVPerformance.dll",
+  "EntryMethod": "Performance.Main.Load",
+  "LoadAfter": ["0HarmonyFix"]
+}

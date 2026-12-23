@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- Override with -p:DvInstallDir=... when the game lives elsewhere. -->
+    <DvInstallDir Condition="'$(DvInstallDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Derail Valley</DvInstallDir>
+    <DvManagedDir>$(DvInstallDir)/DerailValley_Data/Managed</DvManagedDir>
+    <DvModManagerDir>$(DvManagedDir)/UnityModManager</DvModManagerDir>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$(MSBuildThisFileDirectory)=/DVPerformance/</PathMap>
+  </PropertyGroup>
+</Project>
