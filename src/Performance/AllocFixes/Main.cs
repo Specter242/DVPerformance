@@ -215,10 +215,14 @@ namespace Performance.AllocFixes
         }
 
         // --- 3. ZCouplers 2.4.2 CouplerBreaker.FixedUpdate ---
-        // Exact IL SHA-256 hashes for ZCouplers 2.4.2 CouplerBreaker.FixedUpdate (589 bytes)
-        // and CheckSplit (390 bytes) so local fork rebuilds with changed breaker IL fail open.
-        private const string ExpectedZcFixedUpdateIlSha256 = "0c53cf37696abc01ec2b795930bbe2dbf01a8fd16a80c95d88a7222daa164b84";
-        private const string ExpectedZcCheckSplitIlSha256 = "50bc1eccb50a06f2eb59cab8b7748eeebc3ad082014c30c66c315689cbbe41d8";
+        // The official Windows release and the original Linux build differ in
+        // caller paths passed to DebugLog. Never mix methods from different builds.
+        private static bool KnownBreaker(string update, string split) =>
+            (update == "bc5d3e5f91c5ea29ec804d9b9957768e9425d387ba342f41af8cc671b77de552" &&
+             split == "65d17a37033c99390705bc8ec687a972958c1e9aea9249ad1b26c43d70f30e2f") ||
+            (update == "0c53cf37696abc01ec2b795930bbe2dbf01a8fd16a80c95d88a7222daa164b84" &&
+             split == "50bc1eccb50a06f2eb59cab8b7748eeebc3ad082014c30c66c315689cbbe41d8");
+
         private const float ZcMaxLateralOffset = 1.5f;
         private const float ZcMaxYawDegrees = 45f;
         private const int ZcSplitFramesToBreak = 10;
@@ -281,7 +285,7 @@ namespace Performance.AllocFixes
 
                 var fixedUpdateHash = ComputeMethodIlSha256(fixedUpdate);
                 var checkSplitHash = ComputeMethodIlSha256(checkSplit);
-                if (fixedUpdateHash != ExpectedZcFixedUpdateIlSha256 || checkSplitHash != ExpectedZcCheckSplitIlSha256)
+                if (!KnownBreaker(fixedUpdateHash, checkSplitHash))
                 {
                     entry.Logger.Warning($"ZCouplers CouplerBreaker IL hash mismatch (FixedUpdate={fixedUpdateHash}, CheckSplit={checkSplitHash}); skipping");
                     return;

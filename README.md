@@ -8,7 +8,7 @@ Reduces stutters in Derail Valley by skipping repeated work and spreading expens
 
 Download the **DVPerformance** ZIP from Releases and install it with Unity Mod Manager 0.32.4 or later. For a manual install, extract the `0DVPerformance` folder into the game's `Mods` directory. Keep the leading zero so the mod loads early. Restart the game after changing settings.
 
-Version 0.1.0 was tested on Derail Valley Build 99. The optional bundle cache uses extra disk space to speed up later starts. See the [player guide](docs/player-readme.md) for cache management and troubleshooting.
+Version 0.1.1 was tested on Derail Valley Build 99. The optional bundle cache uses extra disk space to speed up later starts. See the [player guide](docs/player-readme.md) for cache management and troubleshooting.
 
 ## Source
 

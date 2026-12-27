@@ -1,7 +1,7 @@
 # Derail Valley Performance
 
 Makes Derail Valley run faster and with fewer stutters, alone or with other
-mods, with hardly a change to how it looks. It takes out work the game repeats when
+mods, without much change to how it looks. It takes out work the game repeats when
 nothing has changed, and spreads heavy work over several frames.
 
 It changes nothing in the game's own files. Take the mod out and the game is
